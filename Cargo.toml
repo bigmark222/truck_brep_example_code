@@ -1,0 +1,10 @@
+[package]
+name = "truck_brep"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+truck-modeling = { version = "0.6.0", features = ["serde"] }
+truck-meshalgo = { version = "0.4.0" }
+truck-stepio = { version = "0.3.0" }
+
