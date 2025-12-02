@@ -25,16 +25,20 @@ pub trait StepCompress {
 
 impl StepCompress for Shell {
     type Compressed = CompressedShell<Point3, Curve, Surface>;
-    fn compress_for_step(&self) -> Self::Compressed { self.compress() }
+    fn compress_for_step(&self) -> Self::Compressed {
+        self.compress()
+    }
 }
 
 impl StepCompress for Solid {
     type Compressed = CompressedSolid<Point3, Curve, Surface>;
-    fn compress_for_step(&self) -> Self::Compressed { self.compress() }
+    fn compress_for_step(&self) -> Self::Compressed {
+        self.compress()
+    }
 }
 
 /// Export any B-rep (Solid or Shell) to STEP.
-pub fn save_step_any<T, P>(brep: &T, path: P) -> io::Result<()>
+pub fn save_step<T, P>(brep: &T, path: P) -> io::Result<()>
 where
     T: StepCompress,
     for<'a> StepModel<'a, Point3, Curve, Surface>: From<&'a T::Compressed>,
@@ -45,21 +49,8 @@ where
         fs::create_dir_all(parent)?;
     }
     let compressed = brep.compress_for_step();
-    let display = CompleteStepDisplay::new(
-        StepModel::from(&compressed),
-        Default::default(),
-    );
+    let display = CompleteStepDisplay::new(StepModel::from(&compressed), Default::default());
     fs::write(path, display.to_string())
-}
-
-/// Convenience wrapper matching the tutorial name.
-pub fn save_step<T, P>(brep: &T, path: P) -> io::Result<()>
-where
-    T: StepCompress,
-    for<'a> StepModel<'a, Point3, Curve, Surface>: From<&'a T::Compressed>,
-    P: AsRef<Path>,
-{
-    save_step_any(brep, path)
 }
 
 /// Triangulate any B-rep (Solid or Shell) and write an OBJ mesh.

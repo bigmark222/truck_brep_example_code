@@ -53,7 +53,9 @@ pub fn bottle(height: f64, width: f64, thickness: f64) -> Solid {
     );
     glue_body_neck(&mut inner_body, inner_neck);
 
-    inner_body.face_iter_mut().for_each(|face| { face.invert(); });
+    inner_body.face_iter_mut().for_each(|face| {
+        face.invert();
+    });
     let inner_ceiling = inner_body.pop().unwrap();
     let wire = inner_ceiling.into_boundaries().pop().unwrap();
     let ceiling = body.last_mut().unwrap();
